@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN" data-mood="fluid" data-stage="vinyl" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080c" id="theme-color">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="SONA Atelier — 局域网高保真视觉音乐遥控（网易云音乐 / Spotify）">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/atelier.css">
+  <title>SONA · Atelier 局域网音乐遥控</title>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.3 5.1a1.25 1.25 0 0 1 1.9-1l10.3 6a2.2 2.2 0 0 1 0 3.8l-10.3 6a1.25 1.25 0 0 1-1.9-1V5.1Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.8 4.8h3a1.2 1.2 0 0 1 1.2 1.2v12a1.2 1.2 0 0 1-1.2 1.2h-3A1.2 1.2 0 0 1 5.6 18V6a1.2 1.2 0 0 1 1.2-1.2Zm7.4 0h3a1.2 1.2 0 0 1 1.2 1.2v12a1.2 1.2 0 0 1-1.2 1.2h-3A1.2 1.2 0 0 1 13 18V6a1.2 1.2 0 0 1 1.2-1.2Z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M6.8 5.4a1 1 0 0 1 2 0v13.2a1 1 0 0 1-2 0V5.4Zm11.6 1.2v10.8c0 .9-1 1.4-1.7.9l-7.1-5.4a1.1 1.1 0 0 1 0-1.8l7.1-5.4c.7-.5 1.7 0 1.7.9Z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M17.2 5.4a1 1 0 0 1 2 0v13.2a1 1 0 0 1-2 0V5.4ZM5.6 6.6v10.8c0 .9 1 1.4 1.7.9l7.1-5.4a1.1 1.1 0 0 0 0-1.8L7.3 5.7c-.7-.5-1.7 0-1.7.9Z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.5c1.3 0 2.5-.6 3.3-1.7l6-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h2c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-repeat-one" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10.5h1.6V15"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.9c0 5.3-8.8 10.7-8.8 10.7S3.2 14.2 3.2 8.9a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/></symbol>
+      <symbol id="i-queue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.2"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="m10.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.9-6.4"/><path d="M20.8 4v5.2h-5.2"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.4 8.6a5 5 0 0 1 0 6.8"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+      <symbol id="i-volume-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5L20 4v12.5"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="17.4" cy="16.5" r="2.6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.2 9-7.2 9 7.2V20a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 20v-9.8Z"/><path d="M9.2 21.6V12.4h5.6v9.2"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16.4 3.6 3.9 15.2"/><path d="M12.2 3.8v16.4"/><path d="M8 5.2v15"/><path d="M3.6 3.6v16.6"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 6.5H3.5"/><path d="M15.5 12h-12"/><path d="M17.5 17.5h-14"/></symbol>
+      <symbol id="i-disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-frame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9.5" cy="9.5" r="1.4" fill="currentColor" stroke="none"/><path d="m20 15.5-4.5-4.5-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3v1M20 20h1"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor"/><circle cx="15" cy="6" r="1.4" fill="currentColor"/><circle cx="9" cy="12" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/><circle cx="9" cy="18" r="1.4" fill="currentColor"/><circle cx="15" cy="18" r="1.4" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="sona-root" id="sona-root">
+    <!-- Full-bleed 4-color Fluid Cover Mesh & Atmospheric Particle Canvas -->
+    <canvas class="fluid-canvas" id="fluid-canvas" aria-hidden="true"></canvas>
+    <!-- Ultra-subtle tactile film grain to eliminate dark banding -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <div class="sona-shell" id="sona-shell">
+      <!-- ================================================================
+           STAGE PANE: Always visible on Desktop Left; Full-Screen Sheet on Mobile
+           ================================================================ -->
+      <section class="stage-pane" id="stage-pane" aria-label="播放舞台">
+        <div class="gesture-hud" id="gesture-hud" aria-hidden="true">
+          <svg aria-hidden="true"><use href="#i-volume" id="hud-icon"/></svg>
+          <span id="hud-text">音量</span>
+        </div>
+
+        <header class="stage-head" id="stage-head">
+          <button class="glass-btn mobile-only" id="stage-close" type="button" aria-label="收起播放台">
+            <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+
+          <button class="telemetry-pill" id="stage-telemetry" type="button" aria-label="音频源与连接状态">
+            <span class="led" id="stage-led"></span>
+            <span class="telemetry-brand">SONA</span>
+            <span class="telemetry-sep">·</span>
+            <span id="stage-source">网易云音乐</span>
+          </button>
+
+          <div class="stage-head-right">
+            <div class="mode-switch-pill" role="tablist" aria-label="舞台视图">
+              <button class="is-active" type="button" data-stage-view="vinyl" title="黑胶唱机">
+                <svg aria-hidden="true"><use href="#i-disc"/></svg>
+              </button>
+              <button type="button" data-stage-view="gallery" title="画廊封面">
+                <svg aria-hidden="true"><use href="#i-frame"/></svg>
+              </button>
+              <button type="button" data-stage-view="lyrics" title="景深歌词">
+                <svg aria-hidden="true"><use href="#i-lyrics"/></svg>
+              </button>
+            </div>
+            <button class="glass-btn mobile-only" id="stage-settings" type="button" aria-label="设置">
+              <svg aria-hidden="true"><use href="#i-sliders"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Centerpiece Stage: Vinyl Turntable / Gallery Artwork / Depth-of-Field Lyrics -->
+        <div class="stage-visual" id="stage-visual">
+          <!-- 1) Tactile Vinyl Turntable Rig -->
+          <div class="turntable-rig" id="turntable-rig" role="button" tabindex="0" aria-label="黑胶唱片：左右滑切歌，上下滑调音量，点击看歌词">
+            <div class="platter-halo" aria-hidden="true"></div>
+            <div class="platter-base">
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves" aria-hidden="true"></div>
+                <div class="vinyl-label">
+                  <img id="vinyl-cover" alt="" hidden>
+                  <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+                </div>
+                <div class="vinyl-spindle" aria-hidden="true"></div>
+              </div>
+              <!-- Fixed anisotropic light reflection across the spinning grooves -->
+              <div class="vinyl-sheen" aria-hidden="true"></div>
+            </div>
+            <!-- Articulated Mechanical Tonearm -->
+            <div class="tonearm-assembly" id="tonearm-assembly" aria-hidden="true">
+              <svg class="tonearm-svg" viewBox="0 0 110 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="armMetal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f2f4f8"/>
+                    <stop offset="48%" stop-color="#9ca3b0"/>
+                    <stop offset="100%" stop-color="#4e5460"/>
+                  </linearGradient>
+                  <radialGradient id="pivotCap" cx="38%" cy="34%" r="65%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="45%" stop-color="#8b92a1"/>
+                    <stop offset="100%" stop-color="#22252d"/>
+                  </radialGradient>
+                </defs>
+                <!-- Pivot Gimbal Base -->
+                <circle cx="72" cy="36" r="22" fill="rgba(10,11,15,0.72)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                <circle cx="72" cy="36" r="13" fill="url(#pivotCap)"/>
+                <!-- Counterweight -->
+                <rect x="65" y="7" width="14" height="16" rx="3" fill="url(#armMetal)"/>
+                <!-- Slender S-curve Arm Tube -->
+                <path d="M72 36 L72 132 C72 152 60 166 43 182" stroke="url(#armMetal)" stroke-width="4.4" stroke-linecap="round"/>
+                <path d="M72 36 L72 132 C72 152 60 166 43 182" stroke="rgba(255,255,255,0.55)" stroke-width="1" stroke-linecap="round"/>
+                <!-- Headshell & Cartridge -->
+                <g transform="translate(36 187) rotate(36)">
+                  <rect x="-8" y="-11" width="16" height="25" rx="3.5" fill="#181a20" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                  <rect x="-4" y="8" width="8" height="7" rx="1.5" fill="var(--accent)"/>
+                  <circle cx="0" cy="14" r="2" fill="#ffffff"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2) Gallery Artwork Frame -->
+          <div class="gallery-wrap" id="gallery-wrap" hidden>
+            <button class="gallery-frame" id="gallery-frame" type="button" aria-label="画廊封面：左右滑切歌，上下滑调音量，点击看歌词">
+              <img id="gallery-cover" alt="" hidden>
+              <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+              <span class="glass-rim" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- 3) Depth-of-Field Cinema Lyrics -->
+          <div class="lyrics-stage" id="lyrics-stage" hidden>
+            <div class="lyrics-scroll" id="lyrics-scroll">
+              <p class="lyrics-empty">歌词将随节拍同步浮现</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Track Info -->
+        <div class="stage-meta">
+          <div class="stage-meta-copy">
+            <h1 class="stage-title" id="track-title">等待播放</h1>
+            <p class="stage-sub" id="track-artist">在电脑打开网易云音乐或 Spotify</p>
+          </div>
+          <div class="stage-meta-actions">
+            <button class="glass-btn like-btn" id="like-button" type="button" aria-label="喜欢">
+              <svg aria-hidden="true"><use href="#i-heart"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sculpted Audio Waveform Progress Scrubber -->
+        <div class="waveform-block" id="waveform-block">
+          <div class="scrub-bubble" id="scrub-bubble" hidden>0:00</div>
+          <div class="waveform-track" id="waveform-track" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <canvas id="waveform-canvas"></canvas>
+          </div>
+          <div class="timecode-row">
+            <span id="current-time">00:00</span>
+            <span class="codec-tag" id="codec-tag">HI-FI · WS</span>
+            <span id="duration-time">00:00</span>
+          </div>
+        </div>
+
+        <!-- Tactile Transport Controls -->
+        <div class="transport-bar">
+          <button class="t-btn side" id="mode-button" type="button" aria-label="播放模式">
+            <svg aria-hidden="true"><use href="#i-repeat" id="mode-icon"/></svg>
+            <span class="mode-mark" id="mode-mark" hidden>1</span>
+          </button>
+          <button class="t-btn skip" id="previous-button" type="button" aria-label="上一首">
+            <svg aria-hidden="true"><use href="#i-prev"/></svg>
+          </button>
+          <button class="play-disc" id="play-button" type="button" aria-label="播放或暂停">
+            <svg aria-hidden="true"><use href="#i-play" id="play-icon"/></svg>
+          </button>
+          <button class="t-btn skip" id="next-button" type="button" aria-label="下一首">
+            <svg aria-hidden="true"><use href="#i-next"/></svg>
+          </button>
+          <button class="t-btn side" id="queue-button" type="button" aria-label="播放队列">
+            <svg aria-hidden="true"><use href="#i-queue"/></svg>
+            <span class="queue-badge" id="queue-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <!-- Acoustic Precision Volume Rail -->
+        <div class="volume-rail">
+          <button class="vol-mute" id="mute-button" type="button" aria-label="静音切换">
+            <svg aria-hidden="true"><use href="#i-volume" id="mute-icon"/></svg>
+          </button>
+          <input class="vol-slider" id="volume-slider" type="range" min="0" max="100" value="50" aria-label="音量">
+          <span class="vol-num" id="vol-num">50%</span>
+          <button class="vol-target-chip" id="vol-target-btn" type="button" title="点击切换电脑系统音量或播放器独立音量">系统</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CONSOLE PANE: Main view on Mobile; Right Frosted Studio on Desktop
+           ================================================================ -->
+      <main class="console-pane" id="console-pane">
+        <header class="console-head">
+          <div class="brand-lockup">
+            <span class="brand-wordmark">SONA</span>
+            <span class="brand-greeting" id="greeting">夜色正好</span>
+          </div>
+          <div class="console-actions">
+            <button class="glass-btn" id="qr-open" type="button" aria-label="手机扫码连接" title="手机扫码连接">
+              <svg aria-hidden="true"><use href="#i-qr"/></svg>
+            </button>
+            <button class="status-pill" id="status-chip" type="button" aria-label="连接状态与外观设置">
+              <span class="led" id="connection-dot"></span>
+              <span id="status-text">连接中</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Desktop Top Glass Navigation (Hidden on Mobile where Floating Dock is used) -->
+        <nav class="desktop-nav" id="desktop-nav" aria-label="控制台导航">
+          <button class="d-tab is-active" type="button" data-screen="home">主页</button>
+          <button class="d-tab" type="button" data-screen="search">搜索</button>
+          <button class="d-tab" type="button" data-screen="library">收藏</button>
+          <button class="d-tab" type="button" data-screen="queue">队列 <i id="desktop-queue-count">0</i></button>
+        </nav>
+
+        <div class="console-views">
+          <!-- 1. Home View -->
+          <section class="view is-active" id="view-home" data-screen="home" aria-label="主页">
+            <div class="view-scroll">
+              <!-- Mobile Hero Now Playing Card (Hidden on Desktop because Left Stage is always live) -->
+              <div class="hero-now mobile-only" id="now-card" hidden>
+                <button class="hero-now-main" id="now-open" type="button" aria-label="展开播放台">
+                  <span class="hero-art">
+                    <img id="home-cover" alt="" hidden>
+                    <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+                  </span>
+                  <span class="hero-copy">
+                    <span class="eyebrow-tag" id="home-label">NOW PLAYING</span>
+                    <strong id="home-title">等待歌曲</strong>
+                    <span id="home-artist" class="sub-line">请在电脑上开始播放</span>
+                  </span>
+                </button>
+                <button class="hero-play-btn" id="home-play" type="button" aria-label="播放或暂停">
+                  <svg aria-hidden="true"><use href="#i-play" id="home-play-use"/></svg>
+                </button>
+                <span class="hero-bar" aria-hidden="true"><i id="home-progress"></i></span>
+              </div>
+
+              <!-- Offline / Idle Notice Card -->
+              <button class="idle-card" id="connect-card" type="button" hidden>
+                <span class="idle-icon"><svg aria-hidden="true"><use href="#i-disc"/></svg></span>
+                <span class="idle-copy">
+                  <strong id="connect-title">等待音乐会话</strong>
+                  <span id="connect-message">在电脑上打开网易云音乐或 Spotify 播放任意歌曲即可实时同步。</span>
+                </span>
+                <span class="idle-cta">设置</span>
+              </button>
+
+              <!-- Source Selector Glass Bar -->
+              <div class="source-deck" id="quick-source-bar" aria-label="切换电脑音源">
+                <button class="deck-pill is-active" type="button" data-quick-source="netease">
+                  <span class="led"></span>
+                  <span>网易云音乐</span>
+                </button>
+                <button class="deck-pill" type="button" data-quick-source="spotify">
+                  <span class="led"></span>
+                  <span>Spotify</span>
+                </button>
+              </div>
+
+              <!-- Editorial Liked Music Banner -->
+              <button class="editorial-liked" id="liked-card" type="button" hidden>
+                <div class="liked-orb" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+                <div class="liked-copy">
+                  <span class="eyebrow-tag">FAVORITES · SYNCED</span>
+                  <strong>我喜欢的音乐</strong>
+                  <span id="liked-count">正在同步…</span>
+                </div>
+                <svg class="liked-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              </button>
+
+              <!-- Curated Playlist Shelf -->
+              <section class="gallery-shelf" id="home-shelf" hidden>
+                <div class="shelf-head">
+                  <h2>我的歌单</h2>
+                  <button class="link-btn" type="button" data-goto="library">查看全部</button>
+                </div>
+                <div class="shelf-rail" id="home-playlists"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- 2. Search View -->
+          <section class="view" id="view-search" data-screen="search" aria-label="搜索">
+            <form class="search-capsule" id="song-search-form" role="search">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="song-query" type="search" maxlength="100" placeholder="搜索歌曲、歌手或歌单…" autocomplete="off" enterkeyhint="search">
+              <button class="clear-x" id="search-clear" type="button" aria-label="清空" hidden>
+                <svg aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+            </form>
+            <div class="view-scroll">
+              <div class="glass-notice" id="search-warning" hidden></div>
+              <div id="suggest-block">
+                <p class="section-cap">探索推荐</p>
+                <div class="tag-cloud" id="hot-chips"></div>
+                <div id="recent-block" hidden>
+                  <p class="section-cap">最近搜索</p>
+                  <div class="tag-cloud" id="recent-chips"></div>
+                </div>
+              </div>
+              <div class="list-meta" id="playlist-caption" hidden>
+                <span>相关歌单</span>
+                <span id="playlist-count"></span>
+              </div>
+              <div class="track-list" id="playlist-results"></div>
+              <div class="list-meta">
+                <span id="song-result-label">输入关键词搜索（点击歌曲即插播，保留原队列）</span>
+                <span id="song-result-count"></span>
+              </div>
+              <div class="track-list" id="song-results"></div>
+            </div>
+          </section>
+
+          <!-- 3. Library View -->
+          <section class="view" id="view-library" data-screen="library" aria-label="收藏">
+            <div class="library-bar">
+              <div class="filter-pills" role="tablist">
+                <button class="f-pill is-active" type="button" data-filter="all">全部</button>
+                <button class="f-pill" type="button" data-filter="owned">我创建的</button>
+                <button class="f-pill" type="button" data-filter="saved">已收藏</button>
+              </div>
+              <button class="glass-btn sm" id="library-refresh" type="button" aria-label="刷新歌单">
+                <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+              </button>
+            </div>
+            <div class="view-scroll">
+              <div class="list-meta">
+                <span id="library-status">正在同步电脑上的网易云歌单…</span>
+                <span id="library-count"></span>
+              </div>
+              <div class="album-grid" id="playlist-grid"></div>
+            </div>
+
+            <!-- Slide-in Playlist Detail -->
+            <div class="detail-drawer" id="library-detail" hidden aria-label="歌单详情">
+              <header class="detail-bar">
+                <button class="glass-btn sm" id="detail-back" type="button" aria-label="返回收藏">
+                  <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+                </button>
+                <span class="eyebrow-tag">PLAYLIST</span>
+                <button class="play-pill" id="detail-play" type="button">
+                  <svg aria-hidden="true"><use href="#i-play"/></svg>
+                  <span>播放全部</span>
+                </button>
+              </header>
+              <div class="view-scroll">
+                <div class="detail-banner">
+                  <span class="detail-art">
+                    <img id="detail-cover" alt="" hidden>
+                    <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+                  </span>
+                  <div class="detail-info">
+                    <h2 id="detail-title">歌单</h2>
+                    <p id="detail-meta"></p>
+                  </div>
+                </div>
+                <div class="track-list" id="detail-tracks"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Desktop Inline Queue View -->
+          <section class="view" id="view-queue" data-screen="queue" aria-label="播放队列">
+            <div class="view-scroll">
+              <div class="list-meta">
+                <span id="desktop-queue-status">点击跳播 · 拖动右侧把手排序</span>
+              </div>
+              <div class="track-list" id="desktop-queue-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Mobile Detached Floating Mini-Player + Glass Dock -->
+        <div class="mobile-dock-wrap mobile-only">
+          <div class="mini-island" id="mini" hidden>
+            <button class="mini-main" id="mini-open" type="button" aria-label="展开全屏播放台">
+              <span class="mini-art">
+                <img id="mini-cover" alt="" hidden>
+                <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+              </span>
+              <span class="mini-copy">
+                <strong id="mini-title">等待播放</strong>
+                <small id="mini-artist">连接电脑播放器</small>
+              </span>
+            </button>
+            <button class="mini-play" id="mini-play" type="button" aria-label="播放或暂停">
+              <svg aria-hidden="true"><use href="#i-play" id="mini-play-use"/></svg>
+            </button>
+            <span class="mini-line" aria-hidden="true"><i id="mini-progress"></i></span>
+          </div>
+
+          <nav class="floating-dock" aria-label="主导航">
+            <button class="dock-btn is-active" type="button" data-screen="home">
+              <svg aria-hidden="true"><use href="#i-home"/></svg>
+              <span>主页</span>
+            </button>
+            <button class="dock-btn" type="button" data-screen="search">
+              <svg aria-hidden="true"><use href="#i-search"/></svg>
+              <span>搜索</span>
+            </button>
+            <button class="dock-btn" type="button" data-screen="library">
+              <svg aria-hidden="true"><use href="#i-library"/></svg>
+              <span>收藏</span>
+            </button>
+          </nav>
+        </div>
+      </main>
+    </div>
+
+    <!-- Scrim & Bottom Sheets -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Mobile Queue Sheet -->
+    <aside class="sheet" id="queue-sheet" aria-label="播放队列">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>播放队列</h3>
+          <p class="sheet-sub" id="queue-status">0 首歌曲</p>
+        </div>
+        <button class="glass-btn sm" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="track-list" id="queue-list"></div>
+      </div>
+    </aside>
+
+    <!-- Studio Settings Sheet -->
+    <aside class="sheet" id="settings-sheet" aria-label="外观与播放器设置">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>SONA Studio 设置</h3>
+          <p class="sheet-sub" id="settings-conn-note">WebSocket 实时同步</p>
+        </div>
+        <button class="glass-btn sm" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="setting-group">
+          <p class="section-cap">当前音源</p>
+          <div class="segmented" id="source-segments">
+            <button type="button" data-source="netease" class="is-active">网易云音乐</button>
+            <button type="button" data-source="spotify">Spotify</button>
+          </div>
+        </div>
+
+        <button class="toggle-card" id="auto-follow-toggle" type="button">
+          <span><strong>自动跟随播放软件</strong><small>电脑切换 Spotify / 网易云时自动跟随</small></span>
+          <span class="pill-state is-on" id="auto-follow-badge">开启</span>
+        </button>
+
+        <div class="setting-group">
+          <p class="section-cap">音量调节目标</p>
+          <div class="segmented" id="volume-segments">
+            <button type="button" data-vol-target="system" class="is-active">电脑系统音量</button>
+            <button type="button" data-vol-target="app">播放器独立音量</button>
+          </div>
+        </div>
+
+        <button class="toggle-card" id="desktop-lyrics-toggle" type="button" hidden>
+          <span><strong>电脑桌面悬浮歌词</strong><small>遥控开关网易云电脑端桌面歌词</small></span>
+          <span class="pill-state" id="desktop-lyrics-badge">关闭</span>
+        </button>
+
+        <div class="setting-group">
+          <p class="section-cap">空间光场氛围（6 套精选）</p>
+          <div class="mood-grid" id="mood-grid"></div>
+        </div>
+
+        <button class="toggle-card" id="motion-toggle" type="button">
+          <span><strong>流体光场与动效</strong><small>实时封面流体光团、唱片旋转与微粒氛围</small></span>
+          <span class="pill-state is-on" id="motion-badge">开启</span>
+        </button>
+
+        <div class="setting-links">
+          <button class="toggle-card" id="native-server-btn" type="button" hidden>
+            <span><strong>修改电脑连接地址</strong><small>更换局域网 IP 或重新扫描电脑</small></span>
+            <span class="pill-state">切换</span>
+          </button>
+          <a class="toggle-card" id="settings-apk-link" href="/api/apk" download="SONA-2.0.apk" hidden>
+            <span><strong>下载 Android App (SONA)</strong><small>局域网直下安装，支持自动发现电脑与沉浸全屏</small></span>
+            <span class="pill-state is-on">APK</span>
+          </a>
+          <button class="toggle-card" id="settings-qr-btn" type="button">
+            <span><strong>手机扫码连接</strong><small>显示局域网直连二维码</small></span>
+            <span class="pill-state">二维码</span>
+          </button>
+          <a class="toggle-card" href="/v1/" target="_self">
+            <span><strong>对比上一版界面（v1）</strong><small>随时切回 PulseRemote v1 对照体验</small></span>
+            <span class="pill-state">前往</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- QR Connect Sheet -->
+    <aside class="sheet" id="qr-sheet" aria-label="手机扫码连接">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>手机扫码即连</h3>
+          <p class="sheet-sub">同一 Wi-Fi 免配对直连</p>
+        </div>
+        <button class="glass-btn sm" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="qr-card" id="qr-box">正在生成二维码…</div>
+        <p class="qr-url" id="qr-url">--</p>
+        <div class="tag-cloud center" id="qr-endpoints"></div>
+        <div class="qr-cta-row" style="gap:10px;flex-wrap:wrap">
+          <button class="primary-pill" id="qr-copy" type="button">复制局域网地址</button>
+          <a class="primary-pill" id="qr-apk-link" href="/api/apk" download="SONA-2.0.apk" style="display:inline-flex;align-items:center;background:rgba(255,255,255,0.12);color:var(--ink)" hidden>下载 Android APK</a>
+        </div>
+        <p class="qr-tip">手机与电脑连在同一 Wi-Fi 后扫码即可打开。若手机开启全局代理/VPN，请将局域网 IP 设为直连。</p>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-style="tint" data-motion="on" data-global="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050506" id="theme-color">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="PulseRemote — 局域网实时遥控电脑网易云音乐与 Spotify">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/player.css">
+  <title>PulseRemote · 局域网音乐遥控</title>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8.4 5.1a1.2 1.2 0 0 1 1.8-1L20.6 10a2.3 2.3 0 0 1 0 4l-10.4 5.9a1.2 1.2 0 0 1-1.8-1V5.1Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 4.6h3.2a1.2 1.2 0 0 1 1.2 1.2v12.4a1.2 1.2 0 0 1-1.2 1.2H6.6a1.2 1.2 0 0 1-1.2-1.2V5.8a1.2 1.2 0 0 1 1.2-1.2Zm7.6 0h3.2a1.2 1.2 0 0 1 1.2 1.2v12.4a1.2 1.2 0 0 1-1.2 1.2h-3.2a1.2 1.2 0 0 1-1.2-1.2V5.8a1.2 1.2 0 0 1 1.2-1.2Z"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5.4a1 1 0 0 1 2 0v13.2a1 1 0 0 1-2 0V5.4Zm11.4 1.2v10.8c0 .9-1 1.4-1.7.9l-7.1-5.4a1.1 1.1 0 0 1 0-1.8l7.1-5.4c.7-.5 1.7 0 1.7.9Z"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M17 5.4a1 1 0 0 1 2 0v13.2a1 1 0 0 1-2 0V5.4ZM5.6 6.6v10.8c0 .9 1 1.4 1.7.9l7.1-5.4a1.1 1.1 0 0 0 0-1.8L7.3 5.7c-.7-.5-1.7 0-1.7.9Z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-repeat-one" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><path d="M11 10.5h1.6V15"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.9c0 5.3-8.8 10.7-8.8 10.7S3.2 14.2 3.2 8.9a4.6 4.6 0 0 1 8.8-2 4.6 4.6 0 0 1 8.8 2Z"/></symbol>
+      <symbol id="i-queue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.2"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.9-6.4"/><path d="M20.8 4v5.2h-5.2"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.4 8.6a5 5 0 0 1 0 6.8"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+      <symbol id="i-volume-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5.5L20 4v12.5"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="17.4" cy="16.5" r="2.6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.2 9-7.2 9 7.2V20a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 20v-9.8Z"/><path d="M9.2 21.6V12.4h5.6v9.2"/></symbol>
+      <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16.4 3.6 3.9 15.2"/><path d="M12.2 3.8v16.4"/><path d="M8 5.2v15"/><path d="M3.6 3.6v16.6"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 6.5H3.5"/><path d="M15.5 12h-12"/><path d="M17.5 17.5h-14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="m10.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a10.5 10.5 0 0 1 14 0"/><path d="M1.6 9.2a15.4 15.4 0 0 1 20.8 0"/><path d="M8.4 16.1a6 6 0 0 1 7.2 0"/><path d="M12 20h.01"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h3v1M20 20h1"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.5" fill="currentColor"/><circle cx="15" cy="6" r="1.5" fill="currentColor"/><circle cx="9" cy="12" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/><circle cx="9" cy="18" r="1.5" fill="currentColor"/><circle cx="15" cy="18" r="1.5" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+    <div class="screens" id="screens">
+      <!-- 主页 -->
+      <section class="screen is-active" id="screen-home" data-screen="home" aria-label="主页">
+        <header class="screen-head">
+          <div class="head-copy">
+            <p class="eyebrow" id="greeting">晚上好</p>
+            <h1 class="display">听点什么</h1>
+          </div>
+          <div class="head-actions">
+            <button class="icon-pill" id="qr-open" type="button" aria-label="手机扫码连接" title="手机扫码连接">
+              <svg aria-hidden="true"><use href="#i-qr"/></svg>
+            </button>
+            <button class="status-chip" id="status-chip" type="button" aria-label="连接状态与设置">
+              <span class="status-dot" id="connection-dot"></span>
+              <span id="status-text">连接中</span>
+            </button>
+          </div>
+        </header>
+        <div class="screen-scroll">
+          <div class="now-card" id="now-card" hidden>
+            <button class="now-main" id="now-open" type="button" aria-label="打开播放页">
+              <span class="now-art">
+                <img id="home-cover" alt="" hidden>
+                <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+              </span>
+              <span class="now-copy">
+                <span class="now-label" id="home-label">正在播放</span>
+                <strong id="home-title">等待歌曲</strong>
+                <span id="home-artist" class="now-artist">请在电脑上开始播放</span>
+              </span>
+            </button>
+            <button class="now-play" id="home-play" type="button" aria-label="播放或暂停">
+              <svg aria-hidden="true"><use href="#i-play" id="home-play-use"/></svg>
+            </button>
+            <span class="now-progress" aria-hidden="true"><i id="home-progress"></i></span>
+          </div>
+
+          <button class="connect-card" id="connect-card" type="button" hidden>
+            <span class="connect-icon"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+            <span class="connect-copy">
+              <strong id="connect-title">等待播放器连接</strong>
+              <span id="connect-message">在电脑上打开网易云音乐或 Spotify 开始播放即可自动识别。</span>
+            </span>
+            <span class="connect-action">设置</span>
+          </button>
+
+          <div class="quick-source-bar" id="quick-source-bar" aria-label="切换电脑播放器">
+            <button class="source-pill is-active" type="button" data-quick-source="netease">
+              <span class="dot"></span><span>网易云音乐</span>
+            </button>
+            <button class="source-pill" type="button" data-quick-source="spotify">
+              <span class="dot"></span><span>Spotify</span>
+            </button>
+          </div>
+
+          <button class="wide-card" id="liked-card" type="button" hidden>
+            <span class="wide-art"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <span class="wide-copy">
+              <strong>我喜欢的音乐</strong>
+              <span id="liked-count">正在同步…</span>
+            </span>
+            <span class="wide-arrow"><svg aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+          </button>
+
+          <section class="shelf" id="home-shelf" hidden>
+            <div class="shelf-head">
+              <h2>我的歌单</h2>
+              <button class="text-button" type="button" data-goto="library">全部</button>
+            </div>
+            <div class="shelf-rail" id="home-playlists"></div>
+          </section>
+
+          <p class="foot-note" id="home-note"></p>
+        </div>
+      </section>
+
+      <!-- 搜索 -->
+      <section class="screen" id="screen-search" data-screen="search" aria-label="搜索">
+        <header class="screen-head">
+          <div class="head-copy">
+            <p class="eyebrow" id="search-eyebrow">网易云曲库</p>
+            <h1 class="display">搜索</h1>
+          </div>
+        </header>
+        <form class="search-bar" id="song-search-form" role="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="song-query" type="search" maxlength="100" placeholder="搜索歌曲、歌手或歌单" autocomplete="off" enterkeyhint="search">
+          <button class="search-clear" id="search-clear" type="button" aria-label="清空" hidden>
+            <svg aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </form>
+        <div class="screen-scroll">
+          <div class="notice" id="search-warning" hidden></div>
+          <div id="suggest-block">
+            <p class="section-label">热门搜索</p>
+            <div class="chip-wrap" id="hot-chips"></div>
+            <div id="recent-block" hidden>
+              <p class="section-label">最近搜索</p>
+              <div class="chip-wrap" id="recent-chips"></div>
+            </div>
+          </div>
+          <div class="list-caption" id="playlist-caption" hidden>
+            <span>相关歌单</span>
+            <span id="playlist-count"></span>
+          </div>
+          <div class="list" id="playlist-results"></div>
+          <div class="list-caption" id="song-caption">
+            <span id="song-result-label">输入关键词搜歌（点歌默认插播，不清空队列）</span>
+            <span id="song-result-count"></span>
+          </div>
+          <div class="list" id="song-results"></div>
+        </div>
+      </section>
+
+      <!-- 收藏 -->
+      <section class="screen" id="screen-library" data-screen="library" aria-label="收藏">
+        <header class="screen-head">
+          <div class="head-copy">
+            <p class="eyebrow" id="library-eyebrow">我的音乐</p>
+            <h1 class="display">收藏</h1>
+          </div>
+          <button class="icon-btn" id="library-refresh" type="button" aria-label="刷新歌单">
+            <svg aria-hidden="true"><use href="#i-refresh"/></svg>
+          </button>
+        </header>
+        <div class="screen-scroll">
+          <div class="chips" role="tablist" aria-label="歌单筛选">
+            <button class="chip is-active" type="button" data-filter="all">全部</button>
+            <button class="chip" type="button" data-filter="owned">我创建的</button>
+            <button class="chip" type="button" data-filter="saved">已收藏</button>
+          </div>
+          <div class="list-caption">
+            <span id="library-caption">歌单</span>
+            <span id="library-count"></span>
+          </div>
+          <div class="playlist-grid" id="playlist-grid"></div>
+          <p class="status-line" id="library-status">正在同步电脑上的网易云歌单…</p>
+        </div>
+
+        <!-- 歌单详情子视图 -->
+        <div class="detail-view" id="library-detail" hidden aria-label="歌单详情">
+          <header class="detail-head">
+            <button class="icon-btn" id="detail-back" type="button" aria-label="返回">
+              <svg aria-hidden="true"><use href="#i-arrow-left"/></svg>
+            </button>
+            <p class="eyebrow">歌单详情</p>
+            <span style="width:42px"></span>
+          </header>
+          <div class="screen-scroll">
+            <div class="detail-hero">
+              <span class="detail-art">
+                <img id="detail-cover" alt="" hidden>
+                <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+              </span>
+              <div class="detail-copy">
+                <p class="eyebrow" id="detail-eyebrow">网易云歌单</p>
+                <h2 id="detail-title">歌单</h2>
+                <p id="detail-meta" class="detail-meta"></p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <button class="play-all" id="detail-play" type="button">
+                <svg aria-hidden="true"><use href="#i-play"/></svg>
+                <span>播放全部</span>
+              </button>
+            </div>
+            <div class="list" id="detail-tracks"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部迷你播放器 -->
+    <div class="mini" id="mini" hidden>
+      <button class="mini-main" id="mini-open" type="button" aria-label="展开播放页">
+        <span class="mini-art">
+          <img id="mini-cover" alt="" hidden>
+          <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+        </span>
+        <span class="mini-copy">
+          <strong id="mini-title">等待播放</strong>
+          <small id="mini-artist">连接电脑播放器</small>
+        </span>
+      </button>
+      <button class="mini-play" id="mini-play" type="button" aria-label="播放或暂停">
+        <svg aria-hidden="true"><use href="#i-play" id="mini-play-use"/></svg>
+      </button>
+      <span class="mini-bar" aria-hidden="true"><i id="mini-progress"></i></span>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <nav class="tabbar" aria-label="主导航">
+      <button class="tab is-active" type="button" data-screen="home">
+        <svg aria-hidden="true"><use href="#i-home"/></svg>
+        <span>主页</span>
+      </button>
+      <button class="tab" type="button" data-screen="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <span>搜索</span>
+      </button>
+      <button class="tab" type="button" data-screen="library">
+        <svg aria-hidden="true"><use href="#i-library"/></svg>
+        <span>收藏</span>
+      </button>
+    </nav>
+
+    <!-- 全屏播放页 -->
+    <section class="player" id="player" aria-hidden="true" aria-label="正在播放">
+      <div class="wash is-visible" id="wash-a" aria-hidden="true"></div>
+      <div class="wash" id="wash-b" aria-hidden="true"></div>
+      <canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>
+
+      <div class="gesture-hint" id="gesture-hint" aria-hidden="true">
+        <svg aria-hidden="true"><use href="#i-volume" id="gesture-icon"/></svg>
+        <span id="gesture-text">音量</span>
+      </div>
+
+      <header class="player-head" id="player-head">
+        <button class="icon-btn no-hover" id="player-close" type="button" aria-label="收起播放页">
+          <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="player-head-copy">
+          <p class="eyebrow">正在遥控</p>
+          <strong id="player-source">网易云音乐</strong>
+        </div>
+        <button class="icon-btn no-hover" id="player-more" type="button" aria-label="播放器设置">
+          <svg aria-hidden="true"><use href="#i-more"/></svg>
+        </button>
+      </header>
+
+      <div class="player-body">
+        <div class="player-stage" id="player-stage">
+          <button class="art-button" id="art-button" type="button" aria-label="点击查看歌词，滑动切歌或调音量">
+            <img id="cover" alt="" hidden>
+            <span class="cover-fallback"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
+          </button>
+        </div>
+
+        <div class="lyrics-pane" id="lyrics-pane" hidden>
+          <div class="lyrics-scroll" id="lyrics-scroll">
+            <p class="lyrics-empty">歌词会跟随播放进度自动同步</p>
+          </div>
+        </div>
+
+        <div class="track-row">
+          <div class="track-copy">
+            <h1 id="track-title">等待歌曲</h1>
+            <p id="track-artist" class="track-artist">请在电脑上开始播放</p>
+          </div>
+          <button class="icon-btn like-btn no-hover" id="like-button" type="button" aria-label="喜欢">
+            <svg aria-hidden="true"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+
+        <button class="player-device" id="player-device" type="button">
+          <svg aria-hidden="true"><use href="#i-wifi"/></svg>
+          <span id="player-device-text">电脑 · 网易云音乐</span>
+          <span class="eq" id="device-eq" hidden><i></i><i></i><i></i></span>
+        </button>
+
+        <div class="progress-block">
+          <input id="seek-slider" class="range" type="range" min="0" max="100" value="0" aria-label="播放进度">
+          <div class="time-row"><span id="current-time">0:00</span><span id="duration-time">0:00</span></div>
+        </div>
+
+        <div class="transport">
+          <button class="icon-btn side no-hover" id="mode-button" type="button" aria-label="播放模式">
+            <svg aria-hidden="true"><use href="#i-repeat" id="mode-icon"/></svg>
+            <span class="mode-mark" id="mode-mark" hidden>1</span>
+          </button>
+          <button class="icon-btn skip no-hover" id="previous-button" type="button" aria-label="上一首">
+            <svg aria-hidden="true"><use href="#i-prev"/></svg>
+          </button>
+          <button class="play-button" id="play-button" type="button" aria-label="播放或暂停">
+            <svg aria-hidden="true"><use href="#i-play" id="play-icon"/></svg>
+          </button>
+          <button class="icon-btn skip no-hover" id="next-button" type="button" aria-label="下一首">
+            <svg aria-hidden="true"><use href="#i-next"/></svg>
+          </button>
+          <button class="icon-btn side no-hover" id="queue-button" type="button" aria-label="播放队列">
+            <svg aria-hidden="true"><use href="#i-queue"/></svg>
+          </button>
+        </div>
+
+        <div class="player-foot">
+          <div class="volume-wrap">
+            <button class="vol-btn" id="mute-button" type="button" aria-label="静音切换">
+              <svg aria-hidden="true"><use href="#i-volume" id="mute-icon"/></svg>
+            </button>
+            <input id="volume-slider" class="range" type="range" min="0" max="100" value="50" aria-label="音量">
+            <button class="vol-tag" id="vol-target-btn" type="button" title="点击切换系统音量/应用音量">系统</button>
+          </div>
+          <button class="lyrics-toggle" id="lyrics-toggle" type="button">
+            <svg aria-hidden="true"><use href="#i-lyrics"/></svg>
+            <span>歌词</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 遮罩与底部弹层 -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- 播放队列弹层 -->
+    <aside class="sheet" id="queue-sheet" aria-label="播放队列">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>播放队列</h3>
+          <p class="sheet-sub" id="queue-status">0 首歌曲</p>
+        </div>
+        <button class="icon-btn" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="list" id="queue-list"></div>
+      </div>
+    </aside>
+
+    <!-- 设置弹层 -->
+    <aside class="sheet" id="settings-sheet" aria-label="播放器设置">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>播放器与外观设置</h3>
+          <p class="sheet-sub" id="settings-conn-note">WebSocket 实时同步</p>
+        </div>
+        <button class="icon-btn" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="setting-group">
+          <p class="setting-label">操控来源</p>
+          <div class="segmented" id="source-segments">
+            <button type="button" data-source="netease" class="is-active">网易云音乐</button>
+            <button type="button" data-source="spotify">Spotify</button>
+          </div>
+        </div>
+
+        <button class="toggle-row" id="auto-follow-toggle" type="button">
+          <span><strong>自动跟随正在播放的软件</strong><small>电脑切换 Spotify / 网易云时手机自动跟随</small></span>
+          <span class="toggle-badge is-on" id="auto-follow-badge">开启</span>
+        </button>
+
+        <div class="setting-group">
+          <p class="setting-label">音量控制目标</p>
+          <div class="segmented" id="volume-segments">
+            <button type="button" data-vol-target="system" class="is-active">电脑系统音量</button>
+            <button type="button" data-vol-target="app">播放器独立音量</button>
+          </div>
+        </div>
+
+        <button class="toggle-row" id="desktop-lyrics-toggle" type="button" hidden>
+          <span><strong>网易云电脑桌面歌词</strong><small>一键开关电脑屏幕上的悬浮歌词</small></span>
+          <span class="toggle-badge" id="desktop-lyrics-badge">关闭</span>
+        </button>
+
+        <div class="setting-group">
+          <p class="setting-label">播放页氛围主题（9 套）</p>
+          <div class="style-grid" id="style-grid"></div>
+        </div>
+
+        <button class="toggle-row" id="global-bg-toggle" type="button">
+          <span><strong>全局背景主题</strong><small>将当前氛围主题同步应用到主页/搜索/收藏</small></span>
+          <span class="toggle-badge" id="global-bg-badge">关闭</span>
+        </button>
+
+        <button class="toggle-row" id="motion-toggle" type="button">
+          <span><strong>动态粒子与呼吸光效</strong><small>开启雨雪樱花星空气泡等 60fps Canvas 特效</small></span>
+          <span class="toggle-badge is-on" id="motion-badge">开启</span>
+        </button>
+
+        <button class="toggle-row" id="settings-qr-btn" type="button">
+          <span><strong>手机扫码连接二维码</strong><small>查看当前局域网地址并扫码访问</small></span>
+          <span class="toggle-badge">查看</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 手机扫码连接弹层 -->
+    <aside class="sheet" id="qr-sheet" aria-label="手机扫码连接">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>手机扫码即连</h3>
+          <p class="sheet-sub">同一 Wi-Fi 下无需配对码</p>
+        </div>
+        <button class="icon-btn" data-close-sheet type="button" aria-label="关闭">
+          <svg aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="qr-box" id="qr-box">正在生成二维码…</div>
+        <p class="qr-url" id="qr-url">--</p>
+        <div class="qr-endpoints" id="qr-endpoints"></div>
+        <div class="qr-actions">
+          <button class="primary-button" id="qr-copy" type="button">复制连接地址</button>
+        </div>
+        <p class="qr-tip">若手机开启了全局代理/VPN，请将局域网网段设为直连。支持浏览器「添加到主屏幕」作为 App 使用。</p>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

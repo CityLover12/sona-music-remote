@@ -1,0 +1,18 @@
+{
+  "name": "SONA · Atelier 局域网音乐遥控",
+  "short_name": "SONA",
+  "description": "Spatial Glass × Hi-Fi 局域网音乐遥控（网易云音乐 & Spotify）",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

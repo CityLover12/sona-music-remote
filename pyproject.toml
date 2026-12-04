@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lan-music-remote"
+version = "2.0.0"
+description = "Reliable real-time LAN remote control for NetEase Cloud Music and Spotify on Windows."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "cryptography>=42,<47",
+    "websocket-client>=1.8,<2",
+    "winrt-Windows.Media.Control>=3.2.1",
+    "winrt-Windows.Media>=3.2.1",
+    "winrt-Windows.Storage.Streams>=3.2.1",
+    "pycaw>=20220210",
+    "pystray>=0.19.5",
+    "pillow>=10,<12",
+    "qrcode>=7.4,<9",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

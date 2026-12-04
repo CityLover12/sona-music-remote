@@ -1,0 +1,31 @@
+# Python environments & caches
+.venv/
+.pip-cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Runtime logs & local backups (shortcuts, etc.)
+logs/
+backup/
+*.log
+*.lnk
+
+# Android private signing keys, local SDK & build outputs
+toolchain/
+android/keystore/
+android/build/
+android/dist/
+*.keystore
+*.jks
+*.apk
+*.idsig
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

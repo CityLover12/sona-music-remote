@@ -1,0 +1,18 @@
+{
+  "name": "PulseRemote · 局域网音乐遥控",
+  "short_name": "PulseRemote",
+  "description": "局域网实时遥控电脑网易云音乐与 Spotify",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050506",
+  "theme_color": "#050506",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
